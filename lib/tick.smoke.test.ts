@@ -19,8 +19,9 @@ globalThis.fetch = (async (url: string, init?: { body?: URLSearchParams }) => {
     if (u.includes("/files")) return new Response("[]");
     if (u.includes("/repos/FOMORentals/fomo-overtime/pulls"))
       return new Response(JSON.stringify([
-        { number: 12, title: "x", body: "## Team note\nHeadline: Give away button\nWhat changed: hand a slot over", html_url: "h", merged_at: "2026-11-09T09:00:00Z", merge_commit_sha: "abc1234" },
+        { number: 12, title: "x", body: "## Team note\nHeadline: Give away button\nWhat changed: hand a slot over\nWhat you do: Press Give away on your slot", html_url: "h", merged_at: "2026-11-09T09:00:00Z", merge_commit_sha: "abc1234" },
         { number: 13, title: "y", body: "## Team note\nNone", html_url: "h", merged_at: "2026-11-09T09:10:00Z", merge_commit_sha: "abc1235" },
+        { number: 14, title: "z", body: "## Team note\nHeadline: Tidier cards\nWhat changed: more space\nWhat you do: Nothing new.", html_url: "h", merged_at: "2026-11-09T09:20:00Z", merge_commit_sha: "abc1236" },
       ]));
     if (u.match(/\/repos\/FOMORentals\/[^/]+$/)) return new Response(JSON.stringify({ default_branch: "main" }));
     return new Response("[]");

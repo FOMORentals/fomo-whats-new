@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { appRequestIssue, parseTeamNote, requesterFirstName } from "./note";
+import { appRequestIssue, parseTeamNote, requesterFirstName, worthAnnouncing } from "./note";
 
 const template = `## Summary
 Adds a give-away button.
@@ -67,4 +67,11 @@ test("finds the #app-requests issue a robot pull request closes, and the request
   assert.equal(appRequestIssue("## Summary\nCloses #4"), null);
   assert.equal(requesterFirstName("Requested by **Will Royal** in Slack #app-requests: https://x"), "Will");
   assert.equal(requesterFirstName("no requester here"), null);
+});
+
+test("only notes the team acts on are announced", () => {
+  for (const todo of ["", "-", "None", "Nothing.", "Nothing new. Click a face to see it.", "**Nothing different.**", "Nothing yet. Jamie and Sam can open it."])
+    assert.equal(worthAnnouncing({ todo }), false, todo);
+  for (const todo of ["Don't mark Pay now invoices paid in Rentman by hand any more.", "At 9:30 go through Today together and press Lock.", "Click the link to log chases."])
+    assert.equal(worthAnnouncing({ todo }), true, todo);
 });
