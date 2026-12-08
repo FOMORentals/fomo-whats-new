@@ -1,6 +1,6 @@
 /**
  * The 15-minute cron:
- * 1. Merged pull requests with a team note → draft DM to Jamie (once per PR).
+ * 1. Merged pull requests with a team note the team acts on (worthAnnouncing) → draft DM to Jamie (once per PR).
  * 2. Drafts whose hour is up → posted to #whats-new.
  * 3. Proposals past their reply-by date → closed, summary to the proposer and Jamie.
  * 4. Friday 16:00 London → "this week" round-up.
@@ -12,7 +12,7 @@ import { dm, editDraft, historyUrl, publishDraft, sendDraft, updateDraft, update
 import { proposalSummary, weeklyBlocks } from "./blocks";
 import { issueBody, mergedPrs, prPictures } from "./github";
 import { type LaterFix, PICTURES } from "./pictures";
-import { appRequestIssue, parseTeamNote, requesterFirstName } from "./note";
+import { appRequestIssue, parseTeamNote, requesterFirstName, worthAnnouncing } from "./note";
 import { readDraft, readNote, readProposal, WEEKLY } from "./records";
 import { report } from "./report";
 import { approver, channel, history, messageLink, slack } from "./slack";
@@ -75,6 +75,7 @@ export async function runTick(now = Date.now(), backfill = BACKFILL, hold = BACK
         }
         const text = parseTeamNote(pr.body);
         if (!text) continue; // behind-the-scenes change; nothing to tell the team
+        if (!worthAnnouncing(text)) continue; // a fix or tweak the team does nothing differently for
         // The picture is the one the note names, else any picture the change added under whats-new/.
         text.screenshot ??= (await prPictures(app.repo, pr.number))[0];
         const issue = appRequestIssue(pr.body);

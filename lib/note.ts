@@ -60,6 +60,16 @@ export function parseTeamNote(body: string | null | undefined): NoteText | null 
   return { headline: out.headline, changed: out.changed ?? "", todo: out.todo ?? "", screenshot: out.screenshot, tryIt: out.tryIt };
 }
 
+/**
+ * Only changes the team will do something differently for are announced (Jamie, 8 Dec 2026: 11 of 30 notes
+ * skipped were fixes and layout tweaks). A note whose "What you do" is empty or starts with "Nothing"
+ * ("Nothing.", "Nothing new", "Nothing different", "Nothing yet") stays on GitHub and is not drafted.
+ */
+export function worthAnnouncing(note: Pick<NoteText, "todo">): boolean {
+  const todo = note.todo.replace(/\*\*/g, "").trim();
+  return !!todo && !NONE.test(todo) && !/^nothing\b/i.test(todo);
+}
+
 /** Screenshots must live under whats-new/ in the repo (that is all the image route will serve). */
 export function cleanScreenshotPath(p: string): string | undefined {
   // Accept a bare path, `path`, <path>, or a Markdown image/link: ![alt](path) / [text](path).

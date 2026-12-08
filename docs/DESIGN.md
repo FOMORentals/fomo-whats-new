@@ -40,3 +40,6 @@ Twice a note lost its picture because of how the Screenshot line was written (a 
 
 ## Credit for the idea (Jamie, 19 Nov 2026)
 A change someone asked for in #app-requests carries "💡 <first name>'s idea 🎉" under the note in #whats-new. The name comes from the App requests issue the change closes. No "approved by" line (Jamie's choice). If the name can't be read, the note still posts without it.
+
+## Only changes the team acts on (Jamie, 8 Dec 2026)
+Jamie skipped 11 of the last 30 drafts: fixes and layout tweaks the team does nothing differently for ("Filter out anything that is just a minor fix like UI changes"). Now a note whose **What you do** is empty or starts with "Nothing" ("Nothing.", "Nothing new", "Nothing different", "Nothing yet") is never drafted (`worthAnnouncing`, `lib/note.ts`). The PR template says to write "None" for those. Checked on the notes merged 24 Nov–8 Dec: the ones that still post all ask the team to do something (Today's Lock, Pay now invoices, Kit Prep Hold, M&D links).
